@@ -22,7 +22,7 @@ function moveScenery() {
 
   for (var i = 0; i < scenery.ground.instances.length; i++) {
    var groundInstance = scenery.ground.instances[i];
-   
+
    groundInstance.x -= currentLevel.speed;
 
    if (groundInstance.x + groundInstance.width <= 0) {
@@ -104,14 +104,21 @@ function handleHallebotGenericCollisions() {
 }
 
 function triggerLevelTransition() {
-  // TODO 10: Transition to the next level or show win screen
-  currentLevelIndex++;
+  // TODO 10: Transition to the next level or show win screen\
+  //make it endless and randomized
+  //code by Ms. Scheller with help from Claude
+
+  currentLevelIndex = Math.floor(Math.random() * LEVELS.length);
   gameObjects = [];
   
-  if (currentLevelIndex>=LEVELS.length){
-    player.winConditionMet = true;
-  } else {
-    currentLevel = LEVELS[currentLevelIndex];
-    generateLevel();
+  if (currentLevelIndex >= LEVELS.length) {
+    let lastIndex = LEVELS.indexOf(currentLevel);
+    let newIndex = lastIndex;
+    while (newIndex === lastIndex) {
+      newIndex = Math.floor(Math.random() * LEVELS.length);
+    }
+    currentLevelIndex = newIndex;
   }
+  currentLevel = LEVELS[currentLevelIndex];
+  generateLevel();
 }

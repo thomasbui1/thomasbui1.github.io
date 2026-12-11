@@ -19,7 +19,7 @@ const scenery = {
   building: {
     imageUrl: "images/backgrounds/backgroundscoob.jpg",
     loopWidth: 2000,
-    instances: [{ x: 0, width: 700, height: 500, speedX: -4},{ x: 690, width: 700, height: 500, speedX: -4},{ x: 1380, width: 700, height: 500, speedX: -4},{ x: 2050, width: 700, height: 500, speedX: -4}],
+    instances: [{ x: 0, width: 715, height: 500, speedX: -4},{ x: 690, width: 715, height: 500, speedX: -4},{ x: 1380, width: 715, height: 500, speedX: -4},{ x: 2050, width: 715, height: 500, speedX: -4}],
   },
   lamp: {
     imageUrl: "images/backgrounds/lamp.png",
