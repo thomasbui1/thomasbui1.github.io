@@ -665,7 +665,7 @@ function drawHUD() {
   ctx.fillStyle = HUD_SETTINGS.textColor;
   ctx.font = HUD_SETTINGS.textFont;
   ctx.fillText(
-    `${currentLevel.name}`,
+    `Level: ${endlessLevel}`,
     HUD_SETTINGS.levelPosition.x,
     HUD_SETTINGS.levelPosition.y
   );
@@ -675,6 +675,13 @@ function drawHUD() {
     `Score: ${score}`,
     HUD_SETTINGS.scorePosition.x,
     HUD_SETTINGS.scorePosition.y
+  );
+
+  // Draw speed
+  ctx.fillText(
+    `Speed: ${speed}`,
+    HUD_SETTINGS.speedPosition.x,
+    HUD_SETTINGS.speedPosition.y
   );
 
   // Draw health bar

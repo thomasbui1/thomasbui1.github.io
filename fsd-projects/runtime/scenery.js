@@ -9,7 +9,8 @@ const scenery = {
   ground: {
     imageUrl: "images/backgrounds/ground.jpg",
     loopWidth: 0,
-    instances: [{ x: 0,y: 800, width: 1400, height: 300},{ x: 1400, y: 800, width: 1400, height: 300 },],
+    instances: [{ x: 0, y: 800, width: 1400, height: 300},
+                { x: 1400, y: 800, width: 1400, height: 300 },],
   },
   moon: {
     imageUrl: "images/backgrounds/moon.png",
@@ -19,7 +20,10 @@ const scenery = {
   building: {
     imageUrl: "images/backgrounds/backgroundscoob.jpg",
     loopWidth: 2000,
-    instances: [{ x: 0, width: 715, height: 500, speedX: -4},{ x: 690, width: 715, height: 500, speedX: -4},{ x: 1380, width: 715, height: 500, speedX: -4},{ x: 2050, width: 715, height: 500, speedX: -4}],
+    instances: [{ x: 0, width: 715, height: 500, speedX: -4},
+                { x: 690, width: 715, height: 500, speedX: -4},
+                { x: 1380, width: 715, height: 500, speedX: -4},
+                { x: 2050, width: 715, height: 500, speedX: -4}],
   },
   lamp: {
     imageUrl: "images/backgrounds/lamp.png",

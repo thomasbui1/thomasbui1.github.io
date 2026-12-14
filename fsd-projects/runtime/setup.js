@@ -16,6 +16,7 @@ const HUD_SETTINGS = {
   textFont: "20px Arial",
   levelPosition: { x: 20, y: 30 },
   scorePosition: { x: 200, y: 30 },
+  speedPosition: { x: 900, y: 30 },
   healthBarPosition: { x: 400, y: 15 },
   healthBarSize: { width: 300, height: 25 },
   healthBarBorderColor: "black",
@@ -30,7 +31,7 @@ const HUD_SETTINGS = {
 
 // setup variables
 const gravity = 0.5; // how much is subtracted from speedY each frame
-const playerJumpStrength = 12; // this is subtracted from the speedY each jump
+const playerJumpStrength = 15; // this is subtracted from the speedY each jump
 
 const projectileSpeed = 8; // the speed of projectiles
 const projectileDamage = 1; // how much damage a projectile does to an enemy
@@ -40,6 +41,8 @@ const projectileMaxSize = 35; // maximum width and height of projectiles
 const projectileFlickerRate = 2.5; // the amount of size change per frame for projectile flickering
 
 let score = 0;
+let endlessLevel = 1;
+let speed = 4;
 let health = 100;
 
 /////////////////////////////////////////////////

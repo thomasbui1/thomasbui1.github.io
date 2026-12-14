@@ -101,6 +101,11 @@ function handleHallebotGenericCollisions() {
       }
     }
   }
+    // start the death animation once health runs out
+  if (health <= 0 && currentAnimationType !== animationTypes.frontDeath) {
+    currentAnimationType = animationTypes.frontDeath;
+    frameIndex = 0;
+  }
 }
 
 function triggerLevelTransition() {
@@ -108,9 +113,10 @@ function triggerLevelTransition() {
   //make it endless and randomized
   //code by Ms. Scheller with help from Claude
 
-  currentLevelIndex = Math.floor(Math.random() * LEVELS.length);
+  currentLevelIndex++;
   gameObjects = [];
   
+  //fix randomization better
   if (currentLevelIndex >= LEVELS.length) {
     let lastIndex = LEVELS.indexOf(currentLevel);
     let newIndex = lastIndex;
@@ -120,5 +126,15 @@ function triggerLevelTransition() {
     currentLevelIndex = newIndex;
   }
   currentLevel = LEVELS[currentLevelIndex];
+  //seems to slow down at level 1 because its only incrementing for specific levels and not throughout all of them
+  //basically may increase speed to 30 at level 1 but not to level 2 
+  currentLevel.speed+=10;
+  speed+=2;
+  endlessLevel++;
+  //fix this up
+  if (currentLevel.speed>=30){
+    speed=30;
+    currentLevel.speed=30;
+  }
   generateLevel();
 }

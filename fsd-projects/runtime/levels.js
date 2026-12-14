@@ -1,9 +1,10 @@
 // === LEVELS DEFINITIONS ===
 // TODOs 7, 11, and 12 will require changes to this section
+var levelspeed = 4;
 const LEVELS = [
   {
     name: "Level 1",
-    speed: 2,
+    speed: levelspeed,
     gameObjects: [
       { type: "obstacle", kind: "spikes", x: 1600, y: groundY },
       { type: "enemy", kind: "bug", x: 520, y: groundY },
@@ -12,12 +13,12 @@ const LEVELS = [
       { type: "platform", kind: "basicPlatform", x: 600, y: groundY - 100 },
       { type: "platform", kind: "basicPlatform", x: 1400, y: groundY - 100, contactHealthChange: -10},
       { type: "platform", kind: "basicPlatform", x: 1800, y: groundY - 100, hp: 0},
-      { type: "goal", kind: "flag", x: 2000, y: groundY },
+      { type: "goal", kind: "flag", x: 2400, y: groundY },
     ],
   },
   {
     name: "Level 2",
-    speed: 3,
+    speed: levelspeed,
     gameObjects: [
       { type: "obstacle", kind: "spikes", x: 1600, y: groundY },
       { type: "enemy", kind: "bug", x: 1000, y: groundY },
@@ -30,7 +31,7 @@ const LEVELS = [
     ],
   },
   {name: "Level 3",
-    speed: 5,
+    speed: levelspeed,
     gameObjects: [
       { type: "obstacle", kind: "spikes", x: 400, y: groundY },
       { type: "enemy", kind: "bug", x: 1200, y: groundY },
@@ -39,7 +40,25 @@ const LEVELS = [
       { type: "platform", kind: "basicPlatform", x: 600, y: groundY - 60 },
       { type: "platform", kind: "basicPlatform", x: 1000, y: groundY - 40, contactHealthChange: -10},
       { type: "platform", kind: "basicPlatform", x: 1200, y: groundY - 80, hp: 0},
-      { type: "goal", kind: "flag", x: 2500, y: groundY },
+      { type: "goal", kind: "flag", x: 4500, y: groundY },
+    ],
+  },
+  {name: "Level 4",
+    speed: levelspeed,
+    gameObjects: [
+      { type: "obstacle", kind: "spikes", x: 200, y: groundY },
+      { type: "obstacle", kind: "spikes", x: 2200, y: groundY },
+      { type: "obstacle", kind: "spikes", x: 620, y: groundY-60 },
+      { type: "obstacle", kind: "spikes", x: 840, y: groundY-60 },
+      { type: "enemy", kind: "bug", x: 2400, y: groundY },
+      { type: "powerup", kind: "healthUp", x: 2000, y: groundY - 50 },
+      { type: "platform", kind: "basicPlatform", x: 800, y: groundY - 20, hp: 0},
+      { type: "platform", kind: "basicPlatform", x: 600, y: groundY - 20, hp: 0},
+      { type: "platform", kind: "basicPlatform", x: 1000, y: groundY - 20, hp: 0},
+      { type: "platform", kind: "basicPlatform", x: 1200, y: groundY - 20, hp: 0},
+      {type: "platform", kind: "basicPlatform", x: 1400, y: groundY - 20, hp: 0},
+      {type: "platform", kind: "basicPlatform", x: 1600, y: groundY - 20, hp: 0},
+      { type: "goal", kind: "flag", x: 5000, y: groundY },
     ],
   },
 ];
@@ -99,7 +118,7 @@ const DEFAULT_VALUES = {
       speedY: 0,
       minY: 0,
       maxY: groundY - 32,
-      contactHealthChange: +20,
+      contactHealthChange: +50,
       contactScoreChange: 0,
       projectileHealthChange: 0,
       projectileScoreChange: 0,
