@@ -75,6 +75,23 @@ function moveGameObjects(objectList) {
   for(var i = 0; i < objectList.length; i++){
     var currentObject = objectList[i];
     currentObject.x += currentObject.speedX - currentLevel.speed;
+
+    // bugs on platforms stay put because making it to switch directions on platform if it goes to edge sucks
+    if (currentObject.kind === "bug" && currentObject.y < groundY) {
+      currentObject.x -= currentObject.speedX;
+    }
+
+    //handles the boiled one movement flying
+    if (currentObject.kind === "boiled") {
+      currentObject.y += currentObject.speedY;
+
+      if (currentObject.y <= currentObject.minY) {
+        currentObject.speedY = 3;
+      }
+      if (currentObject.y >= currentObject.maxY) {
+        currentObject.speedY = -3;
+      }
+    }
   }
 }
 
@@ -112,7 +129,7 @@ function triggerLevelTransition() {
   // TODO 10: Transition to the next level or show win screen\
   //make it endless and randomized
   //code by Ms. Scheller with help from Claude
-  var speedLimit = 17;
+  var speedLimit = 12;
   var speedInc = 1;
 
   currentLevelIndex++;

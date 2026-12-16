@@ -72,6 +72,13 @@ $(function () {
     handleHallebotGoalCollision(); // Check for player reaching the goal
     cleanupGameObjects(); // Remove any objects or projectiles marked for deletion
     keyboardControlActions(); // checks key presses and makes the player jump or shoot
+
+    //handles the time for damage boost
+    if (damageTime > 0) {
+      damageTime = damageTime - 1;
+    } else {
+      projectileDamage = 1;
+    }
   }
 
   function gameLoop() {
@@ -160,7 +167,7 @@ function handleProjectileObjectCollision(projectileIndex, gameObjectIndex) {
   projectiles[projectileIndex].toRemove = true;
 
   gameObjects[gameObjectIndex].hp -= projectileDamage;
-  if (gameObjects[gameObjectIndex].hp === 0) {
+  if (gameObjects[gameObjectIndex].hp <= 0) {
     gameObjects[gameObjectIndex].toRemove = true;
     score += gameObjects[gameObjectIndex].projectileScoreChange;
     health += gameObjects[gameObjectIndex].projectileHealthChange;
@@ -188,6 +195,12 @@ function handleHallebotGenericCollision(gameObjectIndex) {
   // Update health but keep between 0 and 100
   health += gameObject.contactHealthChange;
   health = Math.max(0, Math.min(100, health));
+
+  //damage powerup
+  if (gameObject.kind === "damageUp") {
+    projectileDamage = 2;
+    damageTime = 600; // secs * 60. So right now its 10 secs for the powerup
+  }
 
   if (gameObject.collect && gameObject.type !== "goal") {
     // mark the object for deletion if it is a collectible
@@ -446,7 +459,10 @@ function keyboardControlActions() {
 
   if (keyPress.space && currentAnimationType !== animationTypes.lazer) {
     currentAnimationType = animationTypes.lazer;
-    frameIndex = 15; // start partway through for more rapid shooting
+    frameIndex = 16.5; // start partway through for more rapid shooting
+    if (damageTime > 0) {
+      frameIndex = 18; //boost firerate if powerup timer is on
+    }
     player.speedY = 0; // stop vertical movement when shooting
     createProjectile();
   }
@@ -683,6 +699,29 @@ function drawHUD() {
     HUD_SETTINGS.speedPosition.x,
     HUD_SETTINGS.speedPosition.y
   );
+
+  // Draw damage
+  ctx.fillText(
+    `Damage: ${projectileDamage}`,
+    HUD_SETTINGS.dmgPosition.x,
+    HUD_SETTINGS.dmgPosition.y
+  );
+  
+  if (damageTime > 0) {
+    ctx.font = "16px Arial";
+    ctx.fillText(
+      `Boost: ${Math.ceil(damageTime / 60)}s`,
+      HUD_SETTINGS.dmgBstPosition.x,
+      HUD_SETTINGS.dmgBstPosition.y
+      );
+  }
+
+  //TEMP LEVEL INDICATOR
+  ctx.fillText(
+    `TEMP Layout: ${currentLevel.name}`,
+    20,
+    55
+    );
 
   // Draw health bar
   const healthBarWidth = HUD_SETTINGS.healthBarSize.width;

@@ -17,6 +17,8 @@ const HUD_SETTINGS = {
   levelPosition: { x: 20, y: 30 },
   scorePosition: { x: 200, y: 30 },
   speedPosition: { x: 900, y: 30 },
+  dmgPosition: { x:1100, y: 30 },
+  dmgBstPosition: { x:1100, y: 52 },
   healthBarPosition: { x: 400, y: 15 },
   healthBarSize: { width: 300, height: 25 },
   healthBarBorderColor: "black",
@@ -34,7 +36,8 @@ const gravity = 0.5; // how much is subtracted from speedY each frame
 const playerJumpStrength = 15; // this is subtracted from the speedY each jump
 
 const projectileSpeed = 8; // the speed of projectiles
-const projectileDamage = 1; // how much damage a projectile does to an enemy
+let projectileDamage = 1; // how much damage a projectile does to an enemy
+let damageTime = 0; // timer for damage boost
 const projectileBaseSize = 20; // starting width and height of projectiles (does not actually need to be betweenthe min and max if students want the projectile to start bigger or smaller)
 const projectileMinSize = 15; // minimum width and height of projectiles
 const projectileMaxSize = 35; // maximum width and height of projectiles
