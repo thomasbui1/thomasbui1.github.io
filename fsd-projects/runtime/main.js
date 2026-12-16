@@ -58,6 +58,17 @@ $(function () {
     drawRobot(); //this actually displays the image of the robot.
 
     drawHUD();
+
+    /*makes pink or purple flash for the tripmine if u touch it.
+    Based off the code to make the ground color, this takes that and adds some stuff to make it work. I had to search some stuff up how to change transparency but it should work fading out.*/
+
+    if (flashTime > 0){
+      ctx.globalAlpha = flashTime/30;
+      ctx.fillStyle = THEME.flash;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.globalAlpha = 1;
+      flashTime = flashTime - 1;
+    }
   }
 
   function update() {
@@ -79,6 +90,11 @@ $(function () {
     } else {
       projectileDamage = 1;
     }
+
+    //handles invincibility time
+    if (invincibleTime > 0) {
+      invincibleTime = invincibleTime - 1;
+    } 
   }
 
   function gameLoop() {
@@ -193,8 +209,23 @@ function handleHallebotGenericCollision(gameObjectIndex) {
   score += gameObject.contactScoreChange;
 
   // Update health but keep between 0 and 100
-  health += gameObject.contactHealthChange;
+  // this accounts to see if user has invincibility or is getting healed because without || you cant get healed in invincibility
+  if (invincibleTime === 0 || gameObject.contactHealthChange > 0){
+    health += gameObject.contactHealthChange;
+  }
+
   health = Math.max(0, Math.min(100, health));
+  
+
+  //tripwire flash
+  if (gameObject.kind === "levy" && invincibleTime === 0){
+    flashTime = 60; //sets to how long * 60
+  }
+
+  //invincibility
+  if (gameObject.kind === "star"){
+    invincibleTime = 600; //sets to how long * 60
+  }
 
   //damage powerup
   if (gameObject.kind === "damageUp") {
@@ -716,6 +747,15 @@ function drawHUD() {
       );
   }
 
+  //invincibility timer
+  if (invincibleTime > 0) {
+    ctx.font = "16px Arial";
+    ctx.fillText(
+    `Shield: ${Math.ceil(invincibleTime / 60)}s`,
+    1100,
+    74
+    );
+  }
   //TEMP LEVEL INDICATOR
   ctx.fillText(
     `TEMP Layout: ${currentLevel.name}`,

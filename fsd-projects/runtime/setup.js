@@ -2,8 +2,9 @@
 // You can change these colors:
 const THEME = {
   upperBackground: "midnightblue",
-   ground: "slategrey",
-   lowerBackground: "darkgreen",
+  ground: "slategrey",
+  lowerBackground: "darkgreen",
+  flash: "fuchsia",
 };
 
 // These control the ground position and height:
@@ -38,6 +39,8 @@ const playerJumpStrength = 15; // this is subtracted from the speedY each jump
 const projectileSpeed = 8; // the speed of projectiles
 let projectileDamage = 1; // how much damage a projectile does to an enemy
 let damageTime = 0; // timer for damage boost
+let flashTime = 0; // flash time
+let invincibleTime = 0; // invincibility time
 const projectileBaseSize = 20; // starting width and height of projectiles (does not actually need to be betweenthe min and max if students want the projectile to start bigger or smaller)
 const projectileMinSize = 15; // minimum width and height of projectiles
 const projectileMaxSize = 35; // maximum width and height of projectiles
