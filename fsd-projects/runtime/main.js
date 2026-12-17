@@ -9,7 +9,7 @@ $(function () {
 
   function setup() {
     if (firstTimeSetup) {
-      halleImage = document.getElementById("player");
+      halleImage = document.getElementById("player"); 
       projectileImage = document.getElementById("projectile");
       $(document).on("keydown", handleKeyDown);
       $(document).on("keyup", handleKeyUp);
@@ -609,6 +609,18 @@ function drawRobot() {
     player.width,
     player.height
   );
+
+  //based off the code in setup, they grabbed the image using document and drawImage so I just mimiced that to get the bubble
+  if (invincibleTime > 0){
+     var image = document.getElementById("bubble");
+     ctx.drawImage(
+      image,
+      player.x-85,
+      player.y-80,
+      210,
+      200,
+     )
+  }
 }
 
 /*====================================================
@@ -751,7 +763,7 @@ function drawHUD() {
   if (invincibleTime > 0) {
     ctx.font = "16px Arial";
     ctx.fillText(
-    `Shield: ${Math.ceil(invincibleTime / 60)}s`,
+    `Invincibility: ${Math.ceil(invincibleTime / 60)}s`,
     1100,
     74
     );

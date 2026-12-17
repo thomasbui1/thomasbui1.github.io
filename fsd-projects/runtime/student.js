@@ -40,6 +40,18 @@ function generateLevel() {
     create(currentObject);
     console.log(currentObject.type, currentObject.kind);
   }
+
+  //this one took some time for me to get the numbers right for level 16 (gag level) so i will explain it
+  //depending on speed, it will create however many winky's there are
+  //we need to account for the star at the start and then it accounts for the 10 sec (600) time of the star after. But we must account speed in so we multiply the distance by the speed.
+  //the loop makes every winky before it by distancing each by 50 and starts at 500 to make sure when the player touches star, it gives them time to run into instead of touching star and winky
+  if (currentLevel.name === "Level 16"){
+    var lastWinky = 250 + 600 * speed;
+    for (var i = 500; i <= lastWinky; i = i+50){
+      create({type: "obstacle", kind: "winky", x: i, y: groundY});
+    }
+    create({type: "goal", kind: "flag", x: lastWinky + 300, y: groundY});
+  }
 }
 
 function create(obj) {
@@ -149,6 +161,8 @@ function triggerLevelTransition() {
   levelspeed = Math.min(levelspeed + speedInc, speedLimit);
   speed = levelspeed;
   currentLevel = LEVELS[currentLevelIndex];
+  //temp to test level
+  //currentLevel = LEVELS[LEVELS.length-1];
   currentLevel.speed = levelspeed;  
   generateLevel();
 }
