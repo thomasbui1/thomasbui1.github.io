@@ -768,12 +768,6 @@ function drawHUD() {
     74
     );
   }
-  //TEMP LEVEL INDICATOR
-  ctx.fillText(
-    `TEMP Layout: ${currentLevel.name}`,
-    20,
-    55
-    );
 
   // Draw health bar
   const healthBarWidth = HUD_SETTINGS.healthBarSize.width;

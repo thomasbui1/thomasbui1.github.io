@@ -161,8 +161,6 @@ function triggerLevelTransition() {
   levelspeed = Math.min(levelspeed + speedInc, speedLimit);
   speed = levelspeed;
   currentLevel = LEVELS[currentLevelIndex];
-  //temp to test level
-  //currentLevel = LEVELS[LEVELS.length-1];
   currentLevel.speed = levelspeed;  
   generateLevel();
 }
